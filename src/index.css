@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #030712;
+  --color-abyss: #080c17;
+  --color-matrix: #00ff66;
+  --color-quantum: #00f0ff;
+  --color-kyber: #bd00ff;
+  --color-redteam: #ff003c;
+  --color-blueteam: #0055ff;
+  --color-panel: rgba(12, 18, 34, 0.75);
+  --color-panelborder: rgba(0, 240, 255, 0.2);
+}
+
+@layer utilities {
+  .text-glow-matrix { text-shadow: 0 0 10px rgba(0, 255, 102, 0.6); }
+  .text-glow-quantum { text-shadow: 0 0 10px rgba(0, 240, 255, 0.6); }
+  .text-glow-kyber { text-shadow: 0 0 15px rgba(189, 0, 255, 0.8); }
+  .text-glow-red { text-shadow: 0 0 15px rgba(255, 0, 60, 0.8); }
+
+  .glass-panel {
+    background: rgba(8, 12, 23, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-panelborder);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 8px 32px rgba(0,0,0,0.9);
+  }
+
+  .status-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+  }
+}
+
+.crt-flicker { animation: flicker 0.15s infinite; opacity: 0.98; }
+@keyframes flicker { 0% { opacity: 0.98; } 50% { opacity: 0.96; } 100% { opacity: 0.99; } }
+
+.mining-animation { position: relative; overflow: hidden; }
+.mining-animation::after {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: conic-gradient(transparent, transparent, transparent, #bd00ff);
+  animation: rotate 2s linear infinite; opacity: 0.2; z-index: 0; pointer-events: none;
+}
+@keyframes rotate { 100% { transform: rotate(360deg); } }
+
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #030712; }
+::-webkit-scrollbar-thumb { background: #00f0ff; border-radius: 2px; }
